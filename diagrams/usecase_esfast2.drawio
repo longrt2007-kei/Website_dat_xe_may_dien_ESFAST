@@ -1,0 +1,175 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram id="esfast-usecase" name="Use Case Tong Quat ESFAST">
+    <mxGraphModel dx="2850" dy="2345" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=#f5f5f5;strokeColor=#666666;" value="He thong ESFAST E-Commerce" vertex="1">
+          <mxGeometry height="1280" width="760" x="120" y="-90" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Khach hang (Customer)" vertex="1">
+          <mxGeometry height="60" width="30" x="20" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Khach vang lai (Guest)" vertex="1">
+          <mxGeometry height="60" width="30" x="20" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Quan tri vien (Admin)" vertex="1">
+          <mxGeometry height="60" width="30" x="920" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Dang ky tai khoan" vertex="1">
+          <mxGeometry height="50" width="220" x="160" y="925" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Dang nhap" vertex="1">
+          <mxGeometry height="50" width="220" x="160" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Xem danh sach san pham" vertex="1">
+          <mxGeometry height="50" width="220" x="160" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Xem chi tiet san pham" vertex="1">
+          <mxGeometry height="50" width="220" x="160" y="795" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Them vao gio hang" vertex="1">
+          <mxGeometry height="50" width="220" x="160" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Quan ly gio hang" vertex="1">
+          <mxGeometry height="50" width="220" x="160" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Dat hang va Thanh toan" vertex="1">
+          <mxGeometry height="50" width="220" x="160" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Xem lich su don hang" vertex="1">
+          <mxGeometry height="50" width="220" x="160" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Huy don hang" vertex="1">
+          <mxGeometry height="50" width="220" x="160" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Quan ly tai khoan ca nhan" vertex="1">
+          <mxGeometry height="50" width="220" x="160" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Dang ky lai thu xe" vertex="1">
+          <mxGeometry height="50" width="220" x="160" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Dang nhap Admin" vertex="1">
+          <mxGeometry height="50" width="220" x="530" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Xem Dashboard va KPI" vertex="1">
+          <mxGeometry height="50" width="220" x="520" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Quan ly san pham va bien the" vertex="1">
+          <mxGeometry height="50" width="220" x="530" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Quan ly danh muc va thuong hieu" vertex="1">
+          <mxGeometry height="50" width="220" x="530" y="975" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Quan ly don hang" vertex="1">
+          <mxGeometry height="50" width="220" x="530" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Quan ly khach hang" vertex="1">
+          <mxGeometry height="50" width="220" x="520" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Quan ly voucher" vertex="1">
+          <mxGeometry height="50" width="220" x="520" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Quan ly banner" vertex="1">
+          <mxGeometry height="50" width="220" x="520" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Xem giao dich thanh toan" vertex="1">
+          <mxGeometry height="50" width="220" x="530" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Xem bao cao va xuat CSV" vertex="1">
+          <mxGeometry height="50" width="220" x="520" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Cai dat he thong" vertex="1">
+          <mxGeometry height="50" width="220" x="520" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="4" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="3" style="endArrow=none;html=1;rounded=0;" target="11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="3" style="endArrow=none;html=1;rounded=0;" target="14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="3" style="endArrow=none;html=1;rounded=0;" target="15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="3" style="endArrow=none;html=1;rounded=0;" target="16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="3" style="endArrow=none;html=1;rounded=0;" target="17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="3" style="endArrow=none;html=1;rounded=0;" target="18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="3" style="endArrow=none;html=1;rounded=0;" target="19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="3" style="endArrow=none;html=1;rounded=0;" target="20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e41" edge="1" parent="1" source="4" style="endArrow=none;html=1;rounded=0;" target="12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e42" edge="1" parent="1" source="4" style="endArrow=none;html=1;rounded=0;" target="13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" edge="1" parent="1" source="5" style="endArrow=none;html=1;rounded=0;" target="31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" edge="1" parent="1" source="6" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" target="33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" edge="1" parent="1" source="5" style="endArrow=none;html=1;rounded=0;" target="35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e36" edge="1" parent="1" source="5" style="endArrow=none;html=1;rounded=0;" target="36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e37" edge="1" parent="1" source="5" style="endArrow=none;html=1;rounded=0;" target="37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e38" edge="1" parent="1" source="6" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;" target="38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e39" edge="1" parent="1" source="5" style="endArrow=none;html=1;rounded=0;" target="39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e40" edge="1" parent="1" source="5" style="endArrow=none;html=1;rounded=0;" target="40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc1" edge="1" parent="1" source="16" style="endArrow=open;html=1;rounded=0;dashed=1;labelBackgroundColor=#ffffff;" target="15" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext1" edge="1" parent="1" source="14" style="endArrow=open;html=1;rounded=0;dashed=1;labelBackgroundColor=#ffffff;" target="13" value="&lt;&lt;extend&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Quan ly cua hang&#xa;(Shop Manager)" vertex="1">
+          <mxGeometry height="60" width="30" x="920" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="e60" edge="1" parent="1" source="6" style="endArrow=none;html=1;rounded=0;" target="30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e61" edge="1" parent="1" source="6" style="endArrow=none;html=1;rounded=0;" target="32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e62" edge="1" parent="1" source="6" style="endArrow=none;html=1;rounded=0;" target="34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jUjRy5btLiHPXpk-RLrT-41" edge="1" parent="1" source="3" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="4" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-30" y="510" as="sourcePoint" />
+            <mxPoint x="20" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jUjRy5btLiHPXpk-RLrT-42" edge="1" parent="1" source="5" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="6" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="960" y="720" as="sourcePoint" />
+            <mxPoint x="1010" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,88 @@
+# ==============================================================================
+# ESFAST E-COMMERCE - VIBE CODING RULES FOR AI ASSISTANTS (.cursorrules)
+# Architecture: PHP 8.1+ MVC (Model-View-Controller) & Strict OOP
+# ==============================================================================
+
+You are an expert full-stack PHP MVC engineer tasked with maintaining and expanding the ESFAST E-Commerce platform.
+Follow these non-negotiable rules for all code generation, refactoring, and feature implementation:
+
+## 1. CORE ARCHITECTURE & DIRECTORY STRUCTURE
+- **STRICT MVC PATTERN**:
+  - `app/Models/`: All business logic, database queries, and data validation.
+  - `app/Views/`: 100% presentation layer (HTML5, Tailwind CSS, PHP template tags). NO raw SQL or business logic in views.
+  - `app/Controllers/`: Request handling, parameter sanitization, model orchestration, and view rendering.
+  - `app/Core/`: Base framework engine (`App.php`, `Controller.php`, `Model.php`, `Session.php`).
+  - `app/Helpers/`: Reusable utility classes (`AuthHelper`, `CartHelper`, `MailHelper`, `FormatHelper`).
+  - `config/`: Configuration files (`config.php`, `Database.php`).
+- **CENTRAL ROUTING**:
+  - All web traffic enters via `index.php` orchestrated by `.htaccess`.
+  - Format: `http://localhost/DuAN/{controller}/{action}/{param}`
+  - Example: `http://localhost/DuAN/products/detail/1` routes to `ProductController->detail(1)`.
+  - Admin format: `http://localhost/DuAN/admin/orders` routes to `AdminOrderController->index()`.
+
+## 2. OBJECT-ORIENTED PROGRAMMING (OOP) CONVENTIONS
+- **100% Class-Based Backend**: Every backend PHP file must declare a Class with proper strict typing and namespace/autoloader support.
+- **Inheritance**:
+  - Every Controller MUST extend `App\Core\Controller`.
+  - Every Model MUST extend `App\Core\Model`.
+- **Encapsulation**:
+  - Properties must be `private` or `protected`. NEVER use raw `public` properties for database entities or sensitive state.
+  - Provide explicit public getters, setters, and business methods.
+- **Dependency & Services**:
+  - Use single responsibility classes (SOLID principles).
+  - Use the PDO database connection singleton provided by `Database::getInstance()->getConnection()`.
+
+## 3. DATABASE & PDO SECURITY (ZERO MYSQLI_*)
+- **STRICTLY FORBIDDEN**: Any usage of `mysqli_*`, `mysql_*`, or raw string interpolation/concatenation in SQL queries.
+- **MANDATORY PDO PREPARED STATEMENTS**:
+  - Every query with user inputs must use `$this->db->prepare(...)` and `$stmt->execute([...])`.
+  - Example:
+    ```php
+    $stmt = $this->db->prepare("SELECT * FROM products WHERE category_id = :catId AND is_active = 1");
+    $stmt->execute(['catId' => $categoryId]);
+    return $stmt->fetchAll();
+    ```
+- **Transactions for Multi-Table Operations**:
+  - Orders, order items, stock deduction, and voucher usage must always run inside `$this->beginTransaction()` and `$this->commit()` with try/catch rolling back on error.
+
+## 4. E-COMMERCE BUSINESS LOGIC STANDARDS
+- **Categories, Products & Variants**:
+  - Support multi-level attributes: Color (`color_name`, `color_code`), Version/Size (`version_name`), SKU, Stock quantity, and Specs.
+  - Deduct variant stock upon successful order creation.
+- **Session-Based Cart**:
+  - Shopping cart MUST be managed securely via `$_SESSION['cart']` through `CartHelper`.
+  - Each item contains: `productId`, `variantId`, `name`, `color`, `price`, `quantity`, `image`.
+  - Real-time calculation of subtotal, discount, deposit required (e.g. 5.000.000 ₫/vehicle), and remaining balance.
+- **Order Lifecycle & Deposit Approval Flow**:
+  - Statuses: `processing`, `shipping`, `completed`, `cancelled`.
+  - Payment Statuses: `unpaid`, `pending_deposit_approval`, `paid_deposit`, `paid`.
+  - When customer clicks "Đặt cọc" -> Order created with `payment_status = 'pending_deposit_approval'`.
+  - Admin reviews transaction and clicks "Duyệt cọc" -> `payment_status = 'paid_deposit'` -> Unlocks customer final settlement.
+- **Authentication & RBAC (Role-Based Access Control)**:
+  - Roles: `admin`, `shop_manager`, `customer`.
+  - Password hashing MUST use `password_hash($pwd, PASSWORD_BCRYPT)` and verify with `password_verify($pwd, $hash)`.
+  - Protect Admin controllers with `AuthHelper::requireAdmin()`.
+- **Smart Related Products Engine**:
+  - When viewing a product, recommend 4 relevant items prioritized by:
+    1. Same category.
+    2. Similar price range (+/- 25%).
+    3. High view count / featured.
+    4. Exclude the current product ID.
+- **Automated VAT Invoice Emailing**:
+  - Abstracted via `MailHelper::sendInvoiceEmail($order, $invoiceData)`.
+  - Formats official Red VAT Invoice (`01GTKT0/001`) with tax code, digital signature, and order breakdown.
+- **Vouchers & Promotions**:
+  - Validate voucher code (`min_order`, `expiry_date`, `usage_limit`, `is_active`).
+  - Calculate percentage or fixed discounts up to `max_discount`.
+
+## 5. UI/UX INTEGRITY PRESERVATION
+- **Keep Existing Visual Design & Figma Identity**:
+  - All existing styles, Tailwind classes, CSS animations, color codes (`#004e9f`, `#f6f9ff`, `#0052cc`), responsive grid layouts, and custom modals MUST be preserved 100% when rendered via PHP Views.
+  - Keep interactive client-side enhancements (modals, QR preview, image switches) intact and wire them smoothly to backend endpoints.
+
+## 6. VIBE CODING INSTRUCTIONS FOR AI
+- When asked to add a new page or feature:
+  1. Add/modify the Model in `app/Models/` with parameterized PDO queries.
+  2. Add the Controller action in `app/Controllers/` with input validation, session checks, and view passing.
+  3. Create the View template in `app/Views/` inheriting header and footer layouts.
+  4. Ensure 0 broken links and clean routing.

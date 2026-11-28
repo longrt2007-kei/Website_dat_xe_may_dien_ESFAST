@@ -1,0 +1,16 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+
+# Block internal application/source directories.
+RewriteRule ^(?:app|config|database|diagrams)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:\.env|\.cursorrules|AI_RULES\.md|README\.md|tong\.md|Tong\.md)(?:/|$) - [F,L,NC]
+
+# Serve CSS/images and other public assets directly.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# All application routes go through the single PHP Front Controller.
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L,NC]
+RewriteRule ^$ index.php?url= [QSA,L]

@@ -1,0 +1,3 @@
+<?php $isAdmin=false; require APP_PATH . '/Views/layouts/header.php'; ?>
+<div class="es-container"><div class="hero"><div><span style="color:#bae6fd;font-weight:800">ESFAST</span><h1><?= htmlspecialchars($heading) ?></h1><p><?= htmlspecialchars($description) ?></p><a class="btn btn-secondary" href="<?= BASE_URL ?>/products">Khám phá showroom</a></div></div><div class="card" style="padding:24px;margin-top:22px"><h2>Hệ sinh thái ESFAST</h2><p class="muted">Tất cả chức năng được kết nối với tài khoản, giỏ hàng, đơn hàng và khu vực quản trị.</p></div></div>
+<?php require APP_PATH . '/Views/layouts/footer.php'; ?>
