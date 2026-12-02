@@ -3,8 +3,8 @@ if (!empty($isAdmin)) {
     require APP_PATH . '/Views/layouts/admin_footer.php';
     return;
 }
-use App\Helpers\AuthHelper;
-$footerUser = AuthHelper::getCurrentUser();
+// Fully-qualified call — footer.php has no namespace declaration
+$footerUser = \App\Helpers\AuthHelper::getCurrentUser();
 ?>
 </main>
 <footer class="footer">

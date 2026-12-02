@@ -136,10 +136,13 @@ $orderBadges = [
                 <div class="checkout-sum-rows">
                     <div><span>Tạm tính</span><strong><?= FormatHelper::formatMoney($order['subtotal']) ?></strong></div>
                     <div><span>Giảm giá voucher</span><strong style="color:#059669">-<?= FormatHelper::formatMoney($order['discount_amount']) ?></strong></div>
-                    <div><span>Tổng giá trị đơn</span><strong><?= FormatHelper::formatMoney($order['total_amount']) ?></strong></div>
-                    <div><span>Tiền đặt cọc</span><strong><?= FormatHelper::formatMoney($order['deposit_amount']) ?></strong></div>
+                    <?php if (!empty($order['ship_fee']) && (float)$order['ship_fee'] > 0): ?>
+                    <div><span>Phí giao tận nhà (<?= (float)($order['ship_km'] ?? 0) ?> km)</span><strong style="color:#dc2626">+<?= FormatHelper::formatMoney($order['ship_fee']) ?></strong></div>
+                    <?php endif; ?>
+                    <div><span>Tổng giá trị đơn (100%)</span><strong><?= FormatHelper::formatMoney($order['total_amount']) ?></strong></div>
+                    <div><span>Tiền đặt cọc (30%)</span><strong><?= FormatHelper::formatMoney($order['deposit_amount']) ?></strong></div>
                     <hr>
-                    <div class="total-line"><span>Còn lại phải thanh toán</span><strong style="color:#0052cc"><?= FormatHelper::formatMoney($order['remaining_amount']) ?></strong></div>
+                    <div class="total-line"><span>Còn lại (70%) phải thanh toán</span><strong style="color:#0052cc"><?= FormatHelper::formatMoney($order['remaining_amount']) ?></strong></div>
                 </div>
 
                 <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">

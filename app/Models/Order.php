@@ -11,7 +11,13 @@ class Order extends Model {
             return null;
         }
         try {
-            $orderCode = 'ESF-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(2)));
+            $providedCode = trim((string)($orderData['order_code'] ?? ''));
+            if ($providedCode !== '' && preg_match('/^ESF-\d{8}-[A-F0-9]{4}$/', $providedCode)) {
+                $exists = $this->fetchOne("SELECT id FROM orders WHERE order_code = :code LIMIT 1", ['code' => $providedCode]);
+                $orderCode = $exists ? ('ESF-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(2)))) : $providedCode;
+            } else {
+                $orderCode = 'ESF-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(2)));
+            }
             $sql = "INSERT INTO orders (
                         order_code, user_id, customer_name, customer_email, customer_phone,
                         cccd, shipping_address, delivery_method, notes,

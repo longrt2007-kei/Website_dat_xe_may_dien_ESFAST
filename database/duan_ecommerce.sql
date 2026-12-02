@@ -36,6 +36,7 @@ CREATE TABLE `users` (
     `full_name` VARCHAR(100) NOT NULL,
     `phone` VARCHAR(20),
     `address` TEXT,
+    `cccd` VARCHAR(20) DEFAULT NULL,
     `role` ENUM('admin','customer') NOT NULL DEFAULT 'customer',
     `status` ENUM('active','locked') NOT NULL DEFAULT 'active',
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -174,8 +175,11 @@ CREATE TABLE `orders` (
     `customer_name` VARCHAR(100) NOT NULL,
     `customer_email` VARCHAR(100),
     `customer_phone` VARCHAR(20) NOT NULL,
+    `cccd` VARCHAR(20) DEFAULT NULL,
     `shipping_address` TEXT NOT NULL,
     `delivery_method` ENUM('showroom','home') NOT NULL DEFAULT 'showroom',
+    `ship_km` DECIMAL(8,2) NOT NULL DEFAULT 0,
+    `ship_fee` DECIMAL(15,2) NOT NULL DEFAULT 0,
     `notes` TEXT,
     `subtotal` DECIMAL(15,2) NOT NULL,
     `discount_amount` DECIMAL(15,2) NOT NULL DEFAULT 0,
@@ -208,7 +212,24 @@ CREATE TABLE `order_items` (
     CONSTRAINT `fk_items_order` FOREIGN KEY (`order_id`) REFERENCES `orders`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 13. TEST_RIDES
+-- 13. PAYMENTS
+CREATE TABLE `payments` (
+    `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    `order_id` BIGINT UNSIGNED NOT NULL,
+    `payment_type` ENUM('deposit','settlement','full') NOT NULL DEFAULT 'deposit',
+    `method` VARCHAR(50) NOT NULL DEFAULT 'vnpay_qr',
+    `amount` DECIMAL(15,2) NOT NULL DEFAULT 0,
+    `status` ENUM('pending','processing','paid','failed','cancelled','refunded') NOT NULL DEFAULT 'pending',
+    `transaction_code` VARCHAR(100) DEFAULT NULL,
+    `note` VARCHAR(255) DEFAULT NULL,
+    `paid_at` DATETIME DEFAULT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT `fk_payments_order` FOREIGN KEY (`order_id`) REFERENCES `orders`(`id`) ON DELETE CASCADE,
+    INDEX `idx_payments_order` (`order_id`),
+    INDEX `idx_payments_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 14. TEST_RIDES
 CREATE TABLE `test_rides` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `full_name` VARCHAR(100) NOT NULL,

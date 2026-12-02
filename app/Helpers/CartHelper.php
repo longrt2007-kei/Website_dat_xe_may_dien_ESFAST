@@ -8,7 +8,8 @@ namespace App\Helpers;
 use App\Core\Session;
 
 class CartHelper {
-    const DEPOSIT_PER_BIKE = 5000000; // 5.000.000 VNĐ per vehicle
+    const DEPOSIT_PER_BIKE = 5000000; // Legacy constant kept for reference
+    const DEPOSIT_RATE = 0.30; // Đặt cọc 30% tổng giá trị đơn, 70% khi nhận xe
 
     public static function getBatteryOptions(): array {
         return [
@@ -211,16 +212,17 @@ class CartHelper {
         }
     }
 
-    public static function deposit(): float {
-        $count = self::count();
-        return $count > 0 ? ($count * self::DEPOSIT_PER_BIKE) : self::DEPOSIT_PER_BIKE;
+    public static function deposit(float $extraFee = 0.0): float {
+        $grandTotal = self::total() + max(0.0, $extraFee);
+        return $grandTotal > 0 ? (float)ceil($grandTotal * self::DEPOSIT_RATE) : 0.0;
     }
 
     public static function total(): float {
         return max(0, self::subtotal() - self::discount());
     }
 
-    public static function remaining(): float {
-        return max(0, self::total() - self::deposit());
+    public static function remaining(float $extraFee = 0.0): float {
+        $grandTotal = self::total() + max(0.0, $extraFee);
+        return max(0.0, $grandTotal - self::deposit($extraFee));
     }
 }

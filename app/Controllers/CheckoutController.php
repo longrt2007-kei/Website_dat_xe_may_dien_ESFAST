@@ -19,17 +19,24 @@ class CheckoutController extends Controller {
             $this->redirect('cart');
         }
 
+        $orderCodePreview = (string)Session::get('checkout_order_code', '');
+        if (!preg_match('/^ESF-\d{8}-[A-F0-9]{4}$/', $orderCodePreview)) {
+            $orderCodePreview = 'ESF-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(2)));
+            Session::set('checkout_order_code', $orderCodePreview);
+        }
+
         $this->view('client/checkout/index', [
-            'pageTitle'      => 'Thanh Toán & Xác Nhận Đặt Cọc – ESFAST',
-            'cart'           => $cart,
-            'subtotal'       => CartHelper::subtotal(),
-            'discount'       => CartHelper::discount(),
-            'deposit'        => CartHelper::deposit(),
-            'total'          => CartHelper::total(),
-            'remaining'      => CartHelper::remaining(),
-            'appliedVoucher' => CartHelper::getVoucher(),
-            'currentUser'    => AuthHelper::getCurrentUser(),
-            'showrooms'      => $this->model('Showroom')->getActive(),
+            'pageTitle'        => 'Thanh Toán & Xác Nhận Đặt Cọc – ESFAST',
+            'cart'             => $cart,
+            'subtotal'         => CartHelper::subtotal(),
+            'discount'         => CartHelper::discount(),
+            'deposit'          => CartHelper::deposit(),
+            'total'            => CartHelper::total(),
+            'remaining'        => CartHelper::remaining(),
+            'appliedVoucher'   => CartHelper::getVoucher(),
+            'currentUser'      => AuthHelper::getCurrentUser(),
+            'showrooms'        => $this->model('Showroom')->getActive(),
+            'orderCodePreview' => $orderCodePreview,
         ]);
     }
 
@@ -49,12 +56,21 @@ class CheckoutController extends Controller {
         $cccd  = ValidationHelper::cleanString((string)$this->getPost('cccd'), 20);
         $method = (string)$this->getPost('delivery_method', 'showroom');
         $address = ValidationHelper::cleanString((string)$this->getPost('shipping_address'), 500);
+        if ($address === '' && $method === 'home') {
+            $detailAddr = ValidationHelper::cleanString((string)$this->getPost('home_address_detail'), 250);
+            $district   = ValidationHelper::cleanString((string)$this->getPost('home_district'), 100);
+            $province   = ValidationHelper::cleanString((string)$this->getPost('home_province'), 100);
+            $address = implode(', ', array_filter([$detailAddr, $district, $province]));
+        }
         $notes = ValidationHelper::cleanString((string)$this->getPost('notes'), 500);
         $payMethod = (string)$this->getPost('payment_method', 'vnpay_qr');
         $shipKm  = max(0, (float)$this->getPost('ship_km', '0'));
-        $shipFee = max(0, (float)$this->getPost('ship_fee', '0'));
-        // Tính lại ship fee để tránh giả mạo: 15.000đ/km
-        $shipFee = $method === 'home' ? (ceil($shipKm) * (defined('SHIP_RATE_PER_KM') ? SHIP_RATE_PER_KM : 15000)) : 0;
+        if ($method === 'home' && $shipKm <= 0) {
+            $shipKm = 5.0; // Mức tối thiểu nội thành nếu client chưa tính kịp
+        }
+        // Tính lại ship fee phía server: 15.000đ/km
+        $shipFee = $method === 'home' ? (ceil($shipKm) * (defined('SHIP_RATE_PER_KM') ? SHIP_RATE_PER_KM : 15000)) : 0.0;
+        $orderCodePreview = ValidationHelper::cleanString((string)$this->getPost('order_code_preview', ''), 30);
 
         if ($fullName === '' || !ValidationHelper::isValidPhone($phone) || $address === '') {
             Session::setFlash('error', 'Vui lòng nhập đầy đủ họ tên, số điện thoại hợp lệ và địa chỉ nhận xe.');
@@ -100,25 +116,30 @@ class CheckoutController extends Controller {
             }
         }
 
+        $grandTotal = CartHelper::total() + $shipFee;
+        $depositAmount = (float)ceil($grandTotal * 0.30);
+        $remainingAmount = max(0.0, $grandTotal - $depositAmount);
+
         $orderData = [
+            'order_code'       => preg_match('/^ESF-\d{8}-[A-F0-9]{4}$/', $orderCodePreview) ? $orderCodePreview : null,
             'user_id'          => $currentUser ? (int)$currentUser['id'] : null,
             'customer_name'    => $fullName,
             'customer_phone'   => $phone,
             'customer_email'   => $email ?: ($currentUser['email'] ?? null),
             'cccd'             => $cccd,
-            'delivery_method'  => $method === 'delivery' || $method === 'home' ? 'home' : 'showroom',
+            'delivery_method'  => ($method === 'delivery' || $method === 'home') ? 'home' : 'showroom',
             'shipping_address' => $address,
             'notes'            => $notes,
-            'ship_km'          => $shipKm,
+            'ship_km'          => $method === 'home' ? $shipKm : 0,
             'ship_fee'         => $shipFee,
             'subtotal'         => CartHelper::subtotal(),
             'discount_amount'  => CartHelper::discount(),
             'voucher_id'       => $voucher ? ($voucher['id'] ?? null) : null,
             'voucher_code'     => $voucher ? ($voucher['code'] ?? null) : null,
-            'total_amount'     => CartHelper::total() + $shipFee,
-            'deposit_amount'   => ceil((CartHelper::total() + $shipFee) * 0.3),
-            'remaining_amount' => (CartHelper::total() + $shipFee) - ceil((CartHelper::total() + $shipFee) * 0.3),
-            'payment_method'   => in_array($payMethod, ['vnpay_qr', 'bank_transfer', 'cash', 'cod'], true) ? $payMethod : 'vnpay_qr',
+            'total_amount'     => $grandTotal,
+            'deposit_amount'   => $depositAmount,
+            'remaining_amount' => $remainingAmount,
+            'payment_method'   => in_array($payMethod, ['vnpay_qr', 'bank_transfer'], true) ? $payMethod : 'vnpay_qr',
         ];
 
         $newOrder = $this->model('Order')->createOrder($orderData, array_values($cart));
@@ -126,12 +147,26 @@ class CheckoutController extends Controller {
             if ($voucher && !empty($voucher['code'])) {
                 $voucherModel->incrementUsage($voucher['code']);
             }
+            Session::remove('checkout_order_code');
             CartHelper::clear();
             MailHelper::sendInvoiceEmail($newOrder, [
                 'invoice_code' => 'HD-' . str_pad((string)$newOrder['id'], 6, '0', STR_PAD_LEFT),
                 'buyer_email'  => $orderData['customer_email'],
             ]);
-            Session::setFlash('success', "Đơn đặt cọc #{$newOrder['order_code']} đã được khởi tạo! Vui lòng xác nhận chuyển khoản cọc.");
+            $confirmPaid = $this->getPost('confirm_paid', '0') === '1';
+            if ($confirmPaid && !empty($newOrder['user_id'])) {
+                try {
+                    $depFmt = number_format((float)$newOrder['deposit_amount'], 0, ',', '.');
+                    $this->model('Chat')->sendNotification(
+                        (int)$newOrder['user_id'],
+                        "📩 Đã ghi nhận xác nhận thanh toán cọc 30% ({$depFmt}₫) cho đơn #{$newOrder['order_code']}. Admin đang đối soát và sẽ duyệt trong ít phút!",
+                        (int)$newOrder['id']
+                    );
+                } catch (\Throwable $e) {}
+                Session::setFlash('success', "Đã tạo đơn #{$newOrder['order_code']} và gửi xác nhận thanh toán đặt cọc 30% tới Admin!");
+                $this->redirect('orders/detail/' . $newOrder['id']);
+            }
+            Session::setFlash('success', "Đơn đặt cọc #{$newOrder['order_code']} đã được khởi tạo! Vui lòng quét mã QR / chuyển khoản và nhấn xác nhận.");
             $this->redirect('checkout/deposit/' . $newOrder['id']);
         }
 
@@ -166,6 +201,16 @@ class CheckoutController extends Controller {
 
         if ($order && ($user['role'] === 'admin' || (int)$order['user_id'] === (int)$user['id'])) {
             $orderModel->updatePaymentStatus($orderId, 'pending_deposit_approval');
+            if (!empty($order['user_id'])) {
+                try {
+                    $depFmt = number_format((float)($order['deposit_amount'] ?? 0), 0, ',', '.');
+                    $this->model('Chat')->sendNotification(
+                        (int)$order['user_id'],
+                        "📩 Đã nhận xác nhận chuyển khoản cọc 30% ({$depFmt}₫) cho đơn #{$order['order_code']}. Admin đang đối soát và sẽ duyệt trong ít phút!",
+                        (int)$orderId
+                    );
+                } catch (\Throwable $e) {}
+            }
             Session::setFlash('success', "ĐÃ GỬI XÁC NHẬN CỌC TỚI ADMIN!\nBan Quản Trị ESFAST đang đối soát giao dịch cho đơn #{$order['order_code']}.");
         }
         $this->redirect('orders/detail/' . $orderId);

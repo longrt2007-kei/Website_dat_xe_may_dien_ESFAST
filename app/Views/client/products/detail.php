@@ -146,14 +146,79 @@ $specLabels = [
                             <?php endforeach; ?>
                         </div>
 
-                        <div class="field" style="margin-top:10px">
-                            <label>Gói đổi pin đề xuất (khi dùng dịch vụ thuê / đổi pin tại trạm)</label>
-                            <select name="swap_plan">
-                                <option value="Eco">Gói Eco — 199.000 ₫/tháng (500 km · 4 lượt đổi pin)</option>
-                                <option value="Smart" selected>Gói Smart — 349.000 ₫/tháng (1.200 km · 12 lượt đổi pin)</option>
-                                <option value="Pro">Gói Pro — 499.000 ₫/tháng (Không giới hạn đổi pin 24/7)</option>
-                            </select>
+                        <!-- === GÓI THUÊ PIN: hiện khi chọn tùy chọn swap_support === -->
+                        <div id="swap-plan-picker" style="display:none;margin-top:14px">
+                            <div style="font-size:13px;font-weight:600;color:#1e3a8a;margin-bottom:10px">
+                                🔋 Chọn gói thuê pin đề xuất cho bạn:
+                            </div>
+                            <div class="swap-plan-cards" style="display:grid;gap:10px">
+
+                                <!-- Gói Eco -->
+                                <label class="swap-plan-card" style="display:flex;align-items:flex-start;gap:12px;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .18s,background .18s">
+                                    <input type="radio" name="swap_plan" value="Eco" style="margin-top:3px;accent-color:#2563eb">
+                                    <div style="flex:1">
+                                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+                                            <strong style="font-size:14px;color:#1e3a8a">Gói Eco</strong>
+                                            <span style="background:#eff6ff;color:#2563eb;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px">199.000 ₫/tháng</span>
+                                        </div>
+                                        <div style="font-size:12.5px;color:#64748b;margin-top:4px">Tối đa 500 km/tháng · 4 lượt đổi pin · Phù hợp nội đô hàng ngày</div>
+                                    </div>
+                                </label>
+
+                                <!-- Gói Smart (đề xuất) -->
+                                <label class="swap-plan-card swap-plan-featured" style="display:flex;align-items:flex-start;gap:12px;border:2px solid #2563eb;border-radius:12px;padding:12px 14px;cursor:pointer;background:#f0f7ff;position:relative;transition:border-color .18s,background .18s">
+                                    <span style="position:absolute;top:-10px;left:14px;background:#2563eb;color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px">ĐỀ XUẤT</span>
+                                    <input type="radio" name="swap_plan" value="Smart" checked style="margin-top:3px;accent-color:#2563eb">
+                                    <div style="flex:1">
+                                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+                                            <strong style="font-size:14px;color:#1e3a8a">Gói Smart</strong>
+                                            <span style="background:#2563eb;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px">349.000 ₫/tháng</span>
+                                        </div>
+                                        <div style="font-size:12.5px;color:#1e40af;margin-top:4px">Tối đa 1.200 km/tháng · 12 lượt đổi pin · Cân bằng chi phí &amp; tần suất</div>
+                                    </div>
+                                </label>
+
+                                <!-- Gói Pro -->
+                                <label class="swap-plan-card" style="display:flex;align-items:flex-start;gap:12px;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .18s,background .18s">
+                                    <input type="radio" name="swap_plan" value="Pro" style="margin-top:3px;accent-color:#2563eb">
+                                    <div style="flex:1">
+                                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+                                            <strong style="font-size:14px;color:#1e3a8a">Gói Pro</strong>
+                                            <span style="background:#7c3aed;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px">499.000 ₫/tháng</span>
+                                        </div>
+                                        <div style="font-size:12.5px;color:#64748b;margin-top:4px">Không giới hạn km · Đổi pin 24/7 mọi trạm · Hỗ trợ cứu hộ pin lưu động</div>
+                                    </div>
+                                </label>
+
+                            </div>
+                            <div style="font-size:11.5px;color:#94a3b8;margin-top:8px">* Gói thuê pin áp dụng khi xe được bàn giao. Có thể thay đổi sau khi nhận xe.</div>
                         </div>
+                        <script>
+                        (function(){
+                            function syncSwapPicker(){
+                                var checked = document.querySelector('input[name="battery_option"]:checked');
+                                var picker = document.getElementById('swap-plan-picker');
+                                if (!picker) return;
+                                // Hiện khi chọn tùy chọn có "swap_support" hoặc giá từ 0đ (thuê pin)
+                                var val = checked ? checked.value : '';
+                                picker.style.display = (val === 'swap_support' || val === 'rent') ? 'block' : 'none';
+                                // Animate
+                                if (picker.style.display === 'block') {
+                                    picker.style.opacity = '0';
+                                    picker.style.transform = 'translateY(-8px)';
+                                    setTimeout(function(){
+                                        picker.style.transition = 'opacity .22s, transform .22s';
+                                        picker.style.opacity = '1';
+                                        picker.style.transform = 'translateY(0)';
+                                    }, 10);
+                                }
+                            }
+                            document.querySelectorAll('input[name="battery_option"]').forEach(function(r){
+                                r.addEventListener('change', syncSwapPicker);
+                            });
+                            syncSwapPicker();
+                        })();
+                        </script>
                     </div>
 
                     <div class="pd-cta-row">
