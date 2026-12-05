@@ -1,16 +1,18 @@
-@'
+# Environment / secrets
 .env
 .env.*
 !.env.example
 
+# Logs
 *.log
 storage_mail.log
 
+# Dependencies
 /vendor/
 /node_modules/
 
+# Runtime / temporary files
 .DS_Store
 Thumbs.db
 *.tmp
 *.bak
-'@ | Set-Content -Encoding utf8 .gitignore
